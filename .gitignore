@@ -19,3 +19,6 @@ out/
 .DS_Store
 .idea/
 .vscode/
+
+# Capstone local data
+*.db

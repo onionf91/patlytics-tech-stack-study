@@ -1,0 +1,58 @@
+{
+  "_note": "Every patent, company and product here is invented for this exercise. None refers to a real patent, company or product.",
+  "patents": [
+    {
+      "publication_number": "XX-0000001-A1",
+      "title": "Shopping list generation from displayed advertisements",
+      "assignee": "Northwind Example Labs",
+      "abstract": "A mobile application displays a digital advertisement for a product. When the user selects the advertisement, the application identifies the product, adds it to a shopping list stored for the user, and can send the list to a retailer for fulfillment.",
+      "claims": [
+        {"number": 1, "text": "A method performed by a mobile device, comprising: displaying a digital advertisement for a product in a mobile application; receiving a user selection of the advertisement; identifying the product from data embedded in the advertisement; and adding the identified product to a shopping list stored in an account of the user."},
+        {"number": 2, "text": "The method of claim 1, further comprising transmitting the shopping list to a retailer server for order fulfillment and delivery scheduling."},
+        {"number": 3, "text": "The method of claim 1, wherein identifying the product comprises scanning a barcode or image shown in the advertisement with a camera of the mobile device."},
+        {"number": 4, "text": "The method of claim 1, further comprising displaying a notification on the mobile device when a product on the shopping list is discounted at a nearby store determined from a location of the mobile device."},
+        {"number": 5, "text": "A system comprising a server and a mobile application, the server configured to store a shopping list for each user account and to synchronize the shopping list across a plurality of devices of the user."}
+      ]
+    },
+    {
+      "publication_number": "XX-0000002-B2",
+      "title": "Adaptive charging schedule for a battery pack based on predicted departure time",
+      "assignee": "Halcyon Example Energy",
+      "abstract": "A charging controller predicts when a vehicle will next depart from usage history and schedules charging of its battery pack so that a target state of charge is reached shortly before departure, reducing time spent at high charge and preferring low electricity tariff periods.",
+      "claims": [
+        {"number": 1, "text": "A charging controller for a battery pack of an electric vehicle, configured to: predict a departure time from a stored history of vehicle usage; determine a charging schedule that reaches a target state of charge before the predicted departure time; and control a charger according to the charging schedule."},
+        {"number": 2, "text": "The charging controller of claim 1, wherein the charging schedule delays charging so that the battery pack reaches the target state of charge within a set interval before the predicted departure time, limiting time held at high state of charge."},
+        {"number": 3, "text": "The charging controller of claim 1, wherein the charging schedule selects charging periods having a lower electricity tariff obtained from a utility tariff signal."},
+        {"number": 4, "text": "The charging controller of claim 1, further configured to reduce charging current when a measured temperature of the battery pack exceeds a threshold."},
+        {"number": 5, "text": "The charging controller of claim 1, wherein the predicted departure time is adjusted using a calendar entry received from a mobile device of a user."}
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "Brightcart Example Co",
+      "products": [
+        {"name": "Brightcart Mobile", "description": "A mobile application for grocery shopping. Users browse digital advertisement flyers; selecting an advertisement identifies the product and adds it to the shopping list stored in the user account. The shopping list is transmitted to the retailer server for order fulfillment and delivery scheduling."},
+        {"name": "Brightcart Deals", "description": "A notification service in the mobile application that uses the location of the mobile device to alert the user when a product on their shopping list is discounted at a nearby store."},
+        {"name": "Brightcart Scan", "description": "An in-store feature that uses the camera of the mobile device for scanning a barcode on a shelf label to check a price. It does not use advertisements and keeps no list."},
+        {"name": "Brightcart Analytics", "description": "A dashboard for store managers showing weekly sales totals, staffing levels and inventory turnover by department."}
+      ]
+    },
+    {
+      "name": "Voltway Example Motors",
+      "products": [
+        {"name": "Voltway SmartCharge", "description": "A charging controller feature for an electric vehicle. It uses a stored history of vehicle usage to predict a departure time and builds a charging schedule that reaches the target state of charge shortly before the predicted departure time, delaying charging to limit time held at high state of charge."},
+        {"name": "Voltway TariffSaver", "description": "An add-on to the charging schedule that reads a utility tariff signal and selects charging periods with a lower electricity tariff for the battery pack."},
+        {"name": "Voltway ThermalGuard", "description": "Firmware that monitors the measured temperature of the battery pack and reduces charging current when the temperature exceeds a threshold."},
+        {"name": "Voltway Cabin Audio", "description": "A twelve-speaker audio package with a subwoofer and streaming service integration."}
+      ]
+    },
+    {
+      "name": "Tidepool Example Software",
+      "products": [
+        {"name": "Tidepool Notes", "description": "A note-taking program for laptops with folders, tags and full-text search. Notes are saved to local disk."},
+        {"name": "Tidepool Lists", "description": "A checklist tool where a team shares task lists. Lists are stored on a server per user account and synchronize across a plurality of devices of the user."}
+      ]
+    }
+  ]
+}
