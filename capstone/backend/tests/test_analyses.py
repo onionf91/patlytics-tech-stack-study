@@ -109,7 +109,7 @@ class SlowLLM(FakeVerdictLLM):
     """Records how many judgments overlap, and takes a fixed time for each."""
 
     def __init__(self, delay: float):
-        self.delay = delay
+        super().__init__(delay=delay)
         self.active = 0
         self.peak = 0
 
@@ -117,7 +117,6 @@ class SlowLLM(FakeVerdictLLM):
         self.active += 1
         self.peak = max(self.peak, self.active)
         try:
-            await asyncio.sleep(self.delay)
             return await super().judge(patent=patent, product=product)
         finally:
             self.active -= 1
@@ -221,3 +220,25 @@ async def test_timestamps_carry_a_utc_offset(client):
     detail = (await client.get(f"/analyses/{events[-1]['analysis_id']}")).json()
     assert detail["created_at"].endswith(("Z", "+00:00"))
     assert detail["completed_at"].endswith(("Z", "+00:00"))
+
+
+async def test_abandoned_stream_marks_the_analysis_failed(sessionmaker, slow_llm):
+    from app.pipeline import run_analysis
+    from app.schemas import CompanyDetail, PatentDetail
+
+    async with sessionmaker() as session:
+        patent = PatentDetail.model_validate(await repo.get_patent(session, 1))
+        company = CompanyDetail.model_validate(await repo.get_company(session, 1))
+
+    stream = run_analysis(
+        sessionmaker=sessionmaker, llm=slow_llm, patent=patent, company=company, max_concurrency=3
+    )
+    started = await anext(stream)
+    await stream.aclose()  # what the server does when the client disconnects
+
+    async with sessionmaker() as session:
+        saved = await repo.get_analysis(session, started.analysis_id)
+    assert saved.status is AnalysisStatus.FAILED
+    assert saved.results == []
+    await asyncio.sleep(0)
+    assert slow_llm.active == 0  # the pending judgments were cancelled

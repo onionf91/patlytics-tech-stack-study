@@ -34,6 +34,10 @@ The tutorials teach by reading real public code, not toy snippets. Each chapter 
 | 07 | [Production scale: Onyx](tutorials/07-production-scale-onyx.md) | Auth, tenancy, pooling, Celery, server-side citations |
 | 08 | [Review findings and exercises](tutorials/08-review-findings-and-exercises.md) | Code review of the example, exercises, a patent capstone |
 
+## Capstone
+
+[`capstone/`](capstone/) is a working implementation of the chapter 08 capstone: a patent infringement checker with a FastAPI backend and a Next.js frontend. Its [README](capstone/README.md) explains how to run it and what has and has not been verified.
+
 ## Notes
 
 - Code excerpts are quoted from the case-study projects at pinned commits under their licenses (farfalle: Apache-2.0; Onyx: MIT for files outside its `ee/` directories). Each excerpt names its source file and lines.

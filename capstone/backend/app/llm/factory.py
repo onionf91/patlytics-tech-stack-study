@@ -9,7 +9,7 @@ from app.llm.fake import FakeVerdictLLM
 def get_llm() -> VerdictLLM:
     settings = get_settings()
     if settings.llm_provider == "fake":
-        return FakeVerdictLLM()
+        return FakeVerdictLLM(delay=settings.fake_llm_delay)
     # Imported here so that the fake provider works without loading LiteLLM.
     from app.llm.litellm_client import LiteLLMVerdictLLM
 

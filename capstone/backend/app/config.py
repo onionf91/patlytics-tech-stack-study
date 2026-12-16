@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     llm_model: str = "anthropic/claude-sonnet-5-5"
     llm_max_concurrency: int = 3
     llm_max_retries: int = 2
+    # Seconds the fake provider waits per product, to make streaming visible in the UI.
+    fake_llm_delay: float = 0.0
 
     cors_origins: list[str] = ["http://localhost:3000"]
 

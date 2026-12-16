@@ -1,3 +1,4 @@
+import asyncio
 import re
 
 from app.db.models import Likelihood
@@ -26,7 +27,12 @@ class FakeVerdictLLM:
 
     name = "fake-keyword-overlap"
 
+    def __init__(self, delay: float = 0.0):
+        self.delay = delay
+
     async def judge(self, *, patent: PatentDetail, product: ProductOut) -> ProductVerdict:
+        if self.delay:
+            await asyncio.sleep(self.delay)
         product_terms = _terms(f"{product.name} {product.description}")
         overlaps = {
             claim.number: sorted(_terms(claim.text) & product_terms) for claim in patent.claims

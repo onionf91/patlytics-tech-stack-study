@@ -111,6 +111,8 @@ Suggested steps:
 6. **Frontend.** A form page, a results page that fills in product cards as events arrive, and a saved-analyses page. Keep form inputs and the in-progress analysis in Zustand, and saved analyses in TanStack Query or SWR. Style with Tailwind and render claim citations as components.
 7. **Hardening.** Apply the findings above from the start: `def` endpoints or async clients, one transaction per save, server-validated citations, sanitized rendering, tests.
 
+An implementation of these steps is in [`capstone/`](../capstone/README.md). Try the steps yourself before reading it.
+
 A reasonable definition of done: two analyses can run at once without one stalling the other, a saved analysis reopens identically to how it streamed, and every claim reference in the output resolves to a real claim.
 
 ## What to be able to explain

@@ -3,6 +3,8 @@ import logging
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
+import anyio
+
 from app.db.engine import SessionMaker
 from app.db.models import Analysis, AnalysisResult, AnalysisStatus
 from app.llm.base import VerdictLLM
@@ -117,7 +119,18 @@ async def run_analysis(
                     failed.completed_at = datetime.now(UTC)
                     await session.commit()
             yield ErrorEvent(analysis_id=analysis_id, detail=f"{type(exc).__name__}: {exc}")
+        except (asyncio.CancelledError, GeneratorExit):
+            # The client went away, so the server stopped the stream. Record that,
+            # shielded from the cancellation that is still in force, then let it go on.
+            if analysis_id is not None:
+                with anyio.CancelScope(shield=True):
+                    await session.rollback()
+                    cancelled = await session.get(Analysis, analysis_id)
+                    if cancelled is not None and cancelled.status is AnalysisStatus.RUNNING:
+                        cancelled.status = AnalysisStatus.FAILED
+                        cancelled.completed_at = datetime.now(UTC)
+                        await session.commit()
+            raise
         finally:
-            # Also reached when the client disconnects and the generator is closed.
             for task in tasks:
                 task.cancel()
