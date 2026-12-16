@@ -132,6 +132,7 @@ Each row is explained properly in the chapter listed.
 | [06](06-end-to-end-walkthrough.md) | One question traced through every layer |
 | [07](07-production-scale-onyx.md) | The same stack at production scale in Onyx |
 | [08](08-review-findings-and-exercises.md) | What I would flag in review, and exercises |
+| [09](09-typescript-for-javascript-developers.md) | TypeScript for someone who knows JavaScript, with Solidity and Java comparisons. Read it before chapter 04 if TypeScript is new to you. |
 
 To follow along, clone farfalle at the pinned commit and keep it open next to these chapters:
 

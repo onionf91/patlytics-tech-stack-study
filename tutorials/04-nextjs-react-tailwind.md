@@ -2,6 +2,8 @@
 
 The frontend is in [`src/frontend/`](https://github.com/rashadphz/farfalle/tree/a9dd4939d21f4da6bb3ef7de138caba0f2ffab13/src/frontend). This chapter covers how pages are structured and styled. Chapter 05 covers state and data fetching.
 
+If TypeScript is new to you, read [chapter 09](09-typescript-for-javascript-developers.md) first.
+
 ## Orientation for a backend developer
 
 | Layer | What it is | Rough backend analogy |

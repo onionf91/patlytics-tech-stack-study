@@ -33,6 +33,7 @@ The tutorials teach by reading real public code, not toy snippets. Each chapter 
 | 06 | [End-to-end walkthrough](tutorials/06-end-to-end-walkthrough.md) | One request through every layer; the OpenAPI-to-TypeScript contract |
 | 07 | [Production scale: Onyx](tutorials/07-production-scale-onyx.md) | Auth, tenancy, pooling, Celery, server-side citations |
 | 08 | [Review findings and exercises](tutorials/08-review-findings-and-exercises.md) | Code review of the example, exercises, a patent capstone |
+| 09 | [TypeScript for JavaScript developers](tutorials/09-typescript-for-javascript-developers.md) | Types by shape, unions and narrowing, generics, escape hatches, runtime validation; compared with Solidity and Java. Read before 04 if TypeScript is new. |
 
 ## Capstone
 
