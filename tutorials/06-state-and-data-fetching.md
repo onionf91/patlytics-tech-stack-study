@@ -1,4 +1,4 @@
-# 05 · State and data fetching: Zustand, TanStack Query, Redux, SWR
+# 06 · State and data fetching: Zustand, TanStack Query, Redux, SWR
 
 The job description names two pairs of libraries: "state management libraries including Redux or Zustand" and "data fetching libraries including TanStack Query or SWR". They solve two different problems, and knowing which is which is the main lesson of this chapter.
 
@@ -430,4 +430,4 @@ They are interchangeable for most work. TanStack Query's structured keys and mut
 - Redux: the same job with explicit actions and reducers, more ceremony, and a full audit trail.
 - TanStack Query and SWR: a keyed cache for remote data with loading and error status and background refresh. Invalidate after writes.
 
-Next: [06 · End-to-end walkthrough](06-end-to-end-walkthrough.md)
+Next: [07 · End-to-end walkthrough](07-end-to-end-walkthrough.md)

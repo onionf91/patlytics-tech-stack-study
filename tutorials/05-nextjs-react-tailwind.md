@@ -1,8 +1,8 @@
-# 04 · Next.js, React, and Tailwind
+# 05 · Next.js, React, and Tailwind
 
-The frontend is in [`src/frontend/`](https://github.com/rashadphz/farfalle/tree/a9dd4939d21f4da6bb3ef7de138caba0f2ffab13/src/frontend). This chapter covers how pages are structured and styled. Chapter 05 covers state and data fetching.
+The frontend is in [`src/frontend/`](https://github.com/rashadphz/farfalle/tree/a9dd4939d21f4da6bb3ef7de138caba0f2ffab13/src/frontend). This chapter covers how pages are structured and styled. Chapter 06 covers state and data fetching.
 
-If TypeScript is new to you, read [chapter 09](09-typescript-for-javascript-developers.md) first.
+The code is TypeScript; [chapter 04](04-typescript-for-javascript-developers.md) covers what you need to read it.
 
 ## Orientation for a backend developer
 
@@ -314,7 +314,7 @@ Each `[n]` in the answer text is replaced by an HTML snippet for a small numbere
 - **The effect re-runs on every chunk** because `content` is in its dependency list, so citations become links as soon as they are typed.
 - **While streaming,** paragraphs are swapped for a variant that fades words in (`animate-in fade-in-25`).
 
-The approach is simple and has a security cost. `rehypeRaw` renders any HTML found in the text, and the text comes from an LLM that was fed web pages. Model output should be treated as untrusted input. The safer design keeps `[n]` as text and substitutes a real React component during Markdown rendering, or adds `rehype-sanitize`. Chapter 08 lists this with the other review findings.
+The approach is simple and has a security cost. `rehypeRaw` renders any HTML found in the text, and the text comes from an LLM that was fed web pages. Model output should be treated as untrusted input. The safer design keeps `[n]` as text and substitutes a real React component during Markdown rendering, or adds `rehype-sanitize`. Chapter 09 lists this with the other review findings.
 
 ## Summary
 
@@ -323,4 +323,4 @@ The approach is simple and has a security cost. `rehypeRaw` renders any HTML fou
 - Tailwind puts styling in the markup with utility classes; `cn` and `cva` manage conditions and variants.
 - Citations are an index into the sources list, turned into links at render time.
 
-Next: [05 · State and data fetching](05-state-and-data-fetching.md)
+Next: [06 · State and data fetching](06-state-and-data-fetching.md)

@@ -1,4 +1,4 @@
-# 07 · The same stack at production scale: Onyx
+# 08 · The same stack at production scale: Onyx
 
 Farfalle shows how the pieces connect. It does not show what they look like after years of production use by many customers. [Onyx](https://github.com/onyx-dot-app/onyx) does: it is an enterprise AI search and chat product on the same core stack, with about 12,000 tracked files and roughly 600 Alembic migrations at the pinned commit.
 
@@ -62,7 +62,7 @@ The last row is the fix for the event-loop problem described in chapter 03. Onyx
 
 `require_permission(Permission.READ_CHAT)` is a function that returns a dependency. Parameterized dependencies are how FastAPI expresses what Spring does with annotation attributes.
 
-The cursor is worth a second look. The frontend asks for the next page with `before=<time_updated of the last item>` (chapter 05), and the backend returns rows older than that. This is **keyset pagination**: it stays fast on large tables and does not skip or repeat rows when new ones are inserted, unlike `OFFSET`.
+The cursor is worth a second look. The frontend asks for the next page with `before=<time_updated of the last item>` (chapter 06), and the backend returns rows older than that. This is **keyset pagination**: it stays fast on large tables and does not skip or repeat rows when new ones are inserted, unlike `OFFSET`.
 
 ## Database sessions: pooling and multi-tenancy
 
@@ -172,7 +172,7 @@ The design difference matters for a product whose value is "citation-backed": On
 
 ## Frontend state at scale
 
-Chapter 05 already showed Onyx's narrow Zustand selectors and its SWR pagination hook. Two structural points:
+Chapter 06 already showed Onyx's narrow Zustand selectors and its SWR pagination hook. Two structural points:
 
 - **One store, keyed by session.** `useChatSessionStore` holds a `Map` of session id to session data, plus `currentSessionId`, and caps the cache with `MAX_CACHED_SESSIONS = 10` ([`useChatSessionStore.ts:285-289`](https://github.com/onyx-dot-app/onyx/blob/0b5fcc7f1e2829b26b52879d5c10b4ac64baaa7e/web/src/app/app/stores/useChatSessionStore.ts#L285-L289)). Recently opened conversations stay in memory, so switching back to one does not start from an empty screen. Farfalle holds exactly one conversation.
 - **Central fetcher and keys.** Every SWR hook uses a shared `errorHandlingFetcher` ([`web/src/lib/fetcher.ts`](https://github.com/onyx-dot-app/onyx/blob/0b5fcc7f1e2829b26b52879d5c10b4ac64baaa7e/web/src/lib/fetcher.ts)) that turns non-2xx responses into thrown errors, and keys from `swr-keys.ts`. Farfalle repeats the `fetch` and error check in each hook, and `fetchChatThread` omits the check.
@@ -196,4 +196,4 @@ Both projects keep the same division: Zustand for the live conversation, a query
 
 "Not examined here" means I did not read enough of that area in Onyx to make a claim.
 
-Next: [08 · Review findings and exercises](08-review-findings-and-exercises.md)
+Next: [09 · Review findings and exercises](09-review-findings-and-exercises.md)

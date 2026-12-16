@@ -40,7 +40,7 @@ The container starts it with `uvicorn main:app` ([`docker-compose.dev.yaml`](htt
 
 - **No component scan and no container.** `app` is an ordinary module-level object, and everything is wired by calling functions. What Spring does by classpath scanning and auto-configuration, you do by hand in `create_app()`.
 - **No auto-configuration.** Adding a library to `pyproject.toml` does nothing until you call it. `logfire.instrument_fastapi(app)` at line 50 is the explicit version of adding a Spring Boot starter.
-- **Configuration is plain environment variables.** `os.getenv(...)` is `System.getenv(...)`. Farfalle reads them ad hoc across many files, which is the weakest part of its design. The idiomatic equivalent of `@ConfigurationProperties` is the `pydantic-settings` library, where a `BaseSettings` class declares typed fields that are filled from the environment and validated at startup. Neither case study uses it. Onyx also reads `os.environ`, but keeps every read in one `configs` package (chapter 07).
+- **Configuration is plain environment variables.** `os.getenv(...)` is `System.getenv(...)`. Farfalle reads them ad hoc across many files, which is the weakest part of its design. The idiomatic equivalent of `@ConfigurationProperties` is the `pydantic-settings` library, where a `BaseSettings` class declares typed fields that are filled from the environment and validated at startup. Neither case study uses it. Onyx also reads `os.environ`, but keeps every read in one `configs` package (chapter 08).
 
 Middleware is the same idea as a servlet `Filter`:
 
@@ -119,7 +119,7 @@ What Pydantic gives you from the type hints alone:
 - **Parsing and coercion.** Incoming JSON is converted to the declared types, including the `ChatModel` enum and the nested `Message` list.
 - **Validation.** `Field(..., min_length=3, max_length=3)` in `RelatedQueries` (line 43) is `@Size(min = 3, max = 3)`.
 - **Serialization.** `model_dump_json()` is `objectMapper.writeValueAsString(...)`.
-- **JSON Schema.** Every model is published in `/openapi.json`. Chapter 06 shows the frontend generating its TypeScript types from that.
+- **JSON Schema.** Every model is published in `/openapi.json`. Chapter 07 shows the frontend generating its TypeScript types from that.
 
 One difference catches Java developers: **`ChatModel(str, Enum)`** ([`constants.py:9`](https://github.com/rashadphz/farfalle/blob/a9dd4939d21f4da6bb3ef7de138caba0f2ffab13/src/backend/constants.py#L9)) is an enum whose members are also strings. It serializes as the value (`"gpt-4o"`), not the member name. With Jackson you would need `@JsonValue` for that.
 
@@ -205,7 +205,7 @@ This is the most important difference from Spring MVC, and it is easy to get wro
 | `def` | A worker thread from a pool | Fine, like a classic servlet thread |
 | `async def` | The single event loop thread | **Stalls every other request** until it returns |
 
-An `async def` endpoint is the WebFlux model: one thread, and you must never block it. All three farfalle endpoints are `async def`, and they call blocking code (a synchronous SQLAlchemy session, synchronous LLM calls). Chapter 03 explains the consequences and chapter 08 lists the fix.
+An `async def` endpoint is the WebFlux model: one thread, and you must never block it. All three farfalle endpoints are `async def`, and they call blocking code (a synchronous SQLAlchemy session, synchronous LLM calls). Chapter 03 explains the consequences and chapter 09 lists the fix.
 
 The rule to remember: use `async def` only when everything you call inside is awaitable. Otherwise use `def`, and FastAPI will run it on a thread for you. Onyx's endpoints, which use the same synchronous SQLAlchemy `Session`, are declared with plain `def` for this reason.
 

@@ -1,4 +1,4 @@
-# 06 · End-to-end walkthrough: one question through every layer
+# 07 · End-to-end walkthrough: one question through every layer
 
 The earlier chapters took the stack one layer at a time. This one follows a single user action across all of them, which is the best way to see how the libraries cooperate. It then covers the piece that holds the two halves together: the typed contract.
 
@@ -219,4 +219,4 @@ Things worth doing once it is up:
 
 I have not run these commands myself; they follow from the compose file and the README at the pinned commit. The project is two years old, so expect to adjust model names or pin image versions.
 
-Next: [07 · The same stack at production scale](07-production-scale-onyx.md)
+Next: [08 · The same stack at production scale](08-production-scale-onyx.md)

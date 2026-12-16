@@ -1,8 +1,8 @@
-# 09 · TypeScript for JavaScript developers
+# 04 · TypeScript for JavaScript developers
 
-This chapter assumes you write JavaScript comfortably and have worked with typed languages: Solidity for smart contracts, and Java from the earlier chapters. It teaches the TypeScript you need to read and write the frontend code in chapters 04 to 06 and in the [capstone](../capstone/README.md).
+This chapter assumes you write JavaScript comfortably and have worked with typed languages: Solidity for smart contracts, and Java from the earlier chapters. It teaches the TypeScript you need to read and write the frontend code in chapters 05 to 07 and in the [capstone](../capstone/README.md).
 
-Read it before chapter 04 if TypeScript is new to you.
+If you already write TypeScript, skim the cheat sheet at the end and go on to chapter 05.
 
 Examples come from three places: farfalle and Onyx at the commits pinned in [chapter 00](00-overview.md), the capstone in this repo, and short snippets written for this chapter. The snippets, including every line marked as a compile error, were type-checked with TypeScript 5.9 in strict mode.
 
@@ -187,7 +187,7 @@ if (c) c.text;                  // fine: narrowed
 - **`?.`** stops and yields `undefined` if the left side is null or undefined.
 - **`??`** supplies a fallback for null or undefined only. Unlike `||`, it does not replace `0` or `""`.
 
-This is the feature Java developers reach for `Optional` to approximate. Solidity has no counterpart, because every type there has a zero default. You will see `?? []` all over farfalle's frontend because the generated types mark fields with backend defaults as optional (chapter 06).
+This is the feature Java developers reach for `Optional` to approximate. Solidity has no counterpart, because every type there has a zero default. You will see `?? []` all over farfalle's frontend because the generated types mark fields with backend defaults as optional (chapter 07).
 
 By convention, `undefined` means "not provided" and `null` means "deliberately empty". The capstone's API types use `| null` because JSON has `null` and no `undefined`.
 
@@ -623,4 +623,4 @@ Work in `capstone/frontend`. Run `npm run typecheck` after each one.
 8. How do generated API types and zod schemas differ in what they protect against?
 9. Why do Ethereum libraries return `bigint`, and what breaks if you treat such a value as a `number`?
 
-Next: [04 · Next.js, React, and Tailwind](04-nextjs-react-tailwind.md)
+Next: [05 · Next.js, React, and Tailwind](05-nextjs-react-tailwind.md)

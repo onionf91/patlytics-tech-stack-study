@@ -1,6 +1,6 @@
 # Capstone: patent infringement checker
 
-The capstone exercise from [chapter 08](../tutorials/08-review-findings-and-exercises.md), built on the stack the tutorials cover. Given a patent and a company, it compares each of the company's products with the patent's claims and streams a verdict per product, with citations that link to the claims.
+The capstone exercise from [chapter 09](../tutorials/09-review-findings-and-exercises.md), built on the stack the tutorials cover. Given a patent and a company, it compares each of the company's products with the patent's claims and streams a verdict per product, with citations that link to the claims.
 
 Every patent, company, and product in the sample data is invented. The output is a screening aid for study purposes, not legal analysis.
 
@@ -63,7 +63,7 @@ cd capstone/frontend && npm run generate
 
 ## How it maps to the tutorials
 
-| Capstone step (chapter 08) | Where |
+| Capstone step (chapter 09) | Where |
 |---|---|
 | 1. Schema, one migration, sample data | `backend/app/db/models.py`, `backend/alembic/versions/`, `backend/app/seed.py` |
 | 2. Structured output that rejects claims that do not exist | `ProductVerdict` in `backend/app/schemas.py`, `backend/app/llm/litellm_client.py` |
@@ -73,7 +73,7 @@ cd capstone/frontend && npm run generate
 | 6. Form, live results, saved analyses, claim citations | `frontend/src/components/`, `frontend/src/stores/`, `frontend/src/hooks/` |
 | 7. Hardening | See the next table |
 
-The review findings from chapter 08, and what this code does about each:
+The review findings from chapter 09, and what this code does about each:
 
 | Finding in farfalle | Here |
 |---|---|
@@ -111,7 +111,7 @@ The review findings from chapter 08, and what this code does about each:
 
 Known limits:
 
-- **An analysis lives inside its HTTP request.** If the client disconnects or cancels, the run is marked failed. Analyses still marked running at startup are marked failed, which assumes one API instance. A queue with workers (chapter 07) would remove both limits.
+- **An analysis lives inside its HTTP request.** If the client disconnects or cancels, the run is marked failed. Analyses still marked running at startup are marked failed, which assumes one API instance. A queue with workers (chapter 08) would remove both limits.
 - **The fake provider is keyword overlap.** It exists so the app and tests run offline, and its verdicts mean nothing.
 - **The sample catalog is tiny.** There is no way to add patents or companies through the UI.
 

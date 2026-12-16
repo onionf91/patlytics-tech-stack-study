@@ -27,11 +27,11 @@ Two things decided it:
 - **Farfalle fits in your head.** It is an open-source "answer engine": you ask a question, it searches the web, and an LLM writes an answer with numbered citations back to the sources. That is the same product shape the job description describes ("citation-backed insights"), with web pages standing in for patents. Every layer of the stack is present, and the whole thing is small enough to read end to end.
 - **Onyx shows what the same stack looks like at scale.** It is an actively developed enterprise AI search product. It covers SWR (the alternative to TanStack Query), permissions, multi-tenancy, and connection pooling, which farfalle skips.
 
-Neither project uses **Redux**. Chapter 05 explains Redux by comparing it to the Zustand code you will have just read.
+Neither project uses **Redux**. Chapter 06 explains Redux by comparing it to the Zustand code you will have just read.
 
 ### About the Patlytics-related repositories
 
-Searching GitHub for "patlytics" turns up about a dozen small personal repositories that look like interview take-home assignments from late 2024. They implement a **patent infringement checker**: given a patent and a company, use an LLM to judge which of the company's products may infringe which claims. None of them covers the stack well (most use Flask or Express, and none uses a state or data-fetching library), so they are not used as code examples. The use case is used in chapter 08 as the capstone exercise.
+Searching GitHub for "patlytics" turns up about a dozen small personal repositories that look like interview take-home assignments from late 2024. They implement a **patent infringement checker**: given a patent and a company, use an LLM to judge which of the company's products may infringe which claims. None of them covers the stack well (most use Flask or Express, and none uses a state or data-fetching library), so they are not used as code examples. The use case is used in chapter 09 as the capstone exercise.
 
 ## Pinned versions
 
@@ -115,10 +115,10 @@ Each row is explained properly in the chapter listed.
 | Flyway or Liquibase | Alembic | 02 |
 | WebFlux `Flux<T>`, `SseEmitter` | Async generators, `EventSourceResponse` | 03 |
 | Spring AI `ChatClient` | LiteLLM plus `instructor` | 03 |
-| Thymeleaf layouts, server-side rendering | Next.js layouts and Server Components | 04 |
-| Component CSS, Bootstrap | Tailwind utility classes | 04 |
-| A singleton bean holding observable state | Zustand store | 05 |
-| `@Cacheable` plus retry on a remote call | TanStack Query or SWR | 05 |
+| Thymeleaf layouts, server-side rendering | Next.js layouts and Server Components | 05 |
+| Component CSS, Bootstrap | Tailwind utility classes | 05 |
+| A singleton bean holding observable state | Zustand store | 06 |
+| `@Cacheable` plus retry on a remote call | TanStack Query or SWR | 06 |
 
 ## Reading order
 
@@ -127,12 +127,12 @@ Each row is explained properly in the chapter listed.
 | [01](01-fastapi-for-spring-developers.md) | FastAPI through a Spring lens |
 | [02](02-sqlalchemy-and-alembic.md) | SQLAlchemy and Alembic versus JPA and Flyway |
 | [03](03-llm-pipeline-and-streaming.md) | The LLM pipeline, async Python, and server-sent events |
-| [04](04-nextjs-react-tailwind.md) | Next.js, React, and Tailwind |
-| [05](05-state-and-data-fetching.md) | Zustand, TanStack Query, and how Redux and SWR compare |
-| [06](06-end-to-end-walkthrough.md) | One question traced through every layer |
-| [07](07-production-scale-onyx.md) | The same stack at production scale in Onyx |
-| [08](08-review-findings-and-exercises.md) | What I would flag in review, and exercises |
-| [09](09-typescript-for-javascript-developers.md) | TypeScript for someone who knows JavaScript, with Solidity and Java comparisons. Read it before chapter 04 if TypeScript is new to you. |
+| [04](04-typescript-for-javascript-developers.md) | TypeScript for someone who knows JavaScript, with Solidity and Java comparisons. Skim it if you already write TypeScript. |
+| [05](05-nextjs-react-tailwind.md) | Next.js, React, and Tailwind |
+| [06](06-state-and-data-fetching.md) | Zustand, TanStack Query, and how Redux and SWR compare |
+| [07](07-end-to-end-walkthrough.md) | One question traced through every layer |
+| [08](08-production-scale-onyx.md) | The same stack at production scale in Onyx |
+| [09](09-review-findings-and-exercises.md) | What I would flag in review, and exercises |
 
 To follow along, clone farfalle at the pinned commit and keep it open next to these chapters:
 

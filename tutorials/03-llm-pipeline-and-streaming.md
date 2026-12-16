@@ -121,9 +121,9 @@ def format_context(search_results: List[SearchResult]) -> str:
     )
 ```
 
-That numbering is the whole citation mechanism. The backend sends the model `Citation 1. ...`, `Citation 2. ...`; the model writes `[1]`, `[2]`; and the frontend already holds the same list in the same order, so it can turn `[2]` into a link to `sources[1]` (chapter 04). No citation data is exchanged beyond the ordering of a list.
+That numbering is the whole citation mechanism. The backend sends the model `Citation 1. ...`, `Citation 2. ...`; the model writes `[1]`, `[2]`; and the frontend already holds the same list in the same order, so it can turn `[2]` into a link to `sources[1]` (chapter 05). No citation data is exchanged beyond the ordering of a list.
 
-The prompt asks for citations and nothing checks them. A model can cite `[7]` when there are six sources, or cite a source that does not support the sentence. Production systems verify, as chapter 07 shows.
+The prompt asks for citations and nothing checks them. A model can cite `[7]` when there are six sources, or cite a source that does not support the sentence. Production systems verify, as chapter 08 shows.
 
 ## The basic pipeline as code
 
@@ -164,7 +164,7 @@ async def stream_qa_objects(request, session) -> AsyncIterator[ChatResponseEvent
 
 Points to take from it:
 
-- **The event sequence is a small protocol.** `begin-stream`, `search-results`, many `text-chunk`, `related-queries`, `final-response`, `stream-end`. The frontend's event handler in chapter 05 is a `switch` over exactly these.
+- **The event sequence is a small protocol.** `begin-stream`, `search-results`, many `text-chunk`, `related-queries`, `final-response`, `stream-end`. The frontend's event handler in chapter 06 is a `switch` over exactly these.
 - **Sources are sent before the answer.** The user sees the source cards while the model is still working, which makes the wait feel shorter.
 - **Rephrasing makes follow-ups work.** "And how much does it cost?" is useless as a search query. `rephrase_query_with_history` asks the LLM to rewrite it as a standalone question using the conversation so far.
 - **Persistence comes last.** The turn is saved only after the full answer exists, and the new `thread_id` rides on the final event.
@@ -323,4 +323,4 @@ Each is done minimally. A production pipeline would count tokens instead of char
 - An async generator is Python's `Flux`, and `EventSourceResponse` turns it into SSE.
 - `async def` does not make blocking code non-blocking. Check every call inside one.
 
-Next: [04 · Next.js, React, and Tailwind](04-nextjs-react-tailwind.md)
+Next: [04 · TypeScript for JavaScript developers](04-typescript-for-javascript-developers.md)

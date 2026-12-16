@@ -28,16 +28,16 @@ The tutorials teach by reading real public code, not toy snippets. Each chapter 
 | 01 | [FastAPI for Spring developers](tutorials/01-fastapi-for-spring-developers.md) | Routing, Pydantic, `Depends`, `def` versus `async def` |
 | 02 | [SQLAlchemy and Alembic](tutorials/02-sqlalchemy-and-alembic.md) | Models, queries, transactions, migrations versus JPA and Flyway |
 | 03 | [The LLM pipeline and streaming](tutorials/03-llm-pipeline-and-streaming.md) | RAG with citations, structured output, async Python, SSE |
-| 04 | [Next.js, React, and Tailwind](tutorials/04-nextjs-react-tailwind.md) | Components, routing, Server and Client Components, styling |
-| 05 | [State and data fetching](tutorials/05-state-and-data-fetching.md) | Zustand, TanStack Query, and how Redux and SWR compare |
-| 06 | [End-to-end walkthrough](tutorials/06-end-to-end-walkthrough.md) | One request through every layer; the OpenAPI-to-TypeScript contract |
-| 07 | [Production scale: Onyx](tutorials/07-production-scale-onyx.md) | Auth, tenancy, pooling, Celery, server-side citations |
-| 08 | [Review findings and exercises](tutorials/08-review-findings-and-exercises.md) | Code review of the example, exercises, a patent capstone |
-| 09 | [TypeScript for JavaScript developers](tutorials/09-typescript-for-javascript-developers.md) | Types by shape, unions and narrowing, generics, escape hatches, runtime validation; compared with Solidity and Java. Read before 04 if TypeScript is new. |
+| 04 | [TypeScript for JavaScript developers](tutorials/04-typescript-for-javascript-developers.md) | Types by shape, unions and narrowing, generics, escape hatches, runtime validation; compared with Solidity and Java. |
+| 05 | [Next.js, React, and Tailwind](tutorials/05-nextjs-react-tailwind.md) | Components, routing, Server and Client Components, styling |
+| 06 | [State and data fetching](tutorials/06-state-and-data-fetching.md) | Zustand, TanStack Query, and how Redux and SWR compare |
+| 07 | [End-to-end walkthrough](tutorials/07-end-to-end-walkthrough.md) | One request through every layer; the OpenAPI-to-TypeScript contract |
+| 08 | [Production scale: Onyx](tutorials/08-production-scale-onyx.md) | Auth, tenancy, pooling, Celery, server-side citations |
+| 09 | [Review findings and exercises](tutorials/09-review-findings-and-exercises.md) | Code review of the example, exercises, a patent capstone |
 
 ## Capstone
 
-[`capstone/`](capstone/) is a working implementation of the chapter 08 capstone: a patent infringement checker with a FastAPI backend and a Next.js frontend. Its [README](capstone/README.md) explains how to run it and what has and has not been verified.
+[`capstone/`](capstone/) is a working implementation of the chapter 09 capstone: a patent infringement checker with a FastAPI backend and a Next.js frontend. Its [README](capstone/README.md) explains how to run it and what has and has not been verified.
 
 ## Notes
 

@@ -1,4 +1,4 @@
-# 08 · Review findings and exercises
+# 09 · Review findings and exercises
 
 Reading code critically teaches more than reading it approvingly. This chapter lists what I would raise if farfalle were a pull request, each tied to a concept from the earlier chapters, and then turns the findings into exercises. The last exercise applies the stack to a patent use case.
 
@@ -14,14 +14,14 @@ Severity is my judgment of the impact if this code served real users.
 |---|---|---|---|---|
 | B1 | Blocking calls run on the event loop: synchronous LLM calls, the synchronous SQLAlchemy session, the synchronous Redis and Tavily clients, all inside `async def` | `chat.py:40`, `related_queries.py:11`, `db/chat.py`, `search_service.py:90`, `providers/tavily.py:13` | High | Ch. 03 |
 | B2 | One turn is saved in four separate transactions, so a failure leaves partial data | `db/chat.py:115-153` | Medium | Ch. 02 |
-| B3 | No authentication; every caller sees every thread | `main.py:125-146` | High | Ch. 07 |
-| B4 | `/history` loads every thread with every message into memory, then filters in Python | `db/chat.py:156-164` | Medium | Ch. 02, 07 |
+| B3 | No authentication; every caller sees every thread | `main.py:125-146` | High | Ch. 08 |
+| B4 | `/history` loads every thread with every message into memory, then filters in Python | `db/chat.py:156-164` | Medium | Ch. 02, 08 |
 | B5 | `get_thread` reads `message.search_results` per message, which lazy-loads one query per message (N+1) | `db/chat.py:205-212` | Low | Ch. 02 |
 | B6 | A JSONB column stores a JSON-encoded string, so the database holds a string scalar that cannot be queried by field | `db/models.py:59-61`, `db/chat.py:91-95`, `215-217` | Low | Ch. 02 |
 | B7 | The same double encoding in the Redis cache | `search_service.py:91`, `97` | Low | |
 | B8 | CORS allows every origin with credentials | `main.py:75-82` | Medium | Ch. 01 |
 | B9 | The session dependency's scope and the streaming response's lifetime do not line up | `db/engine.py:28-30`, `main.py:103`, `122` | Medium | Ch. 01 |
-| B10 | Environment variables are read ad hoc in eight files; `DB_ENABLED` is parsed in two places | `main.py:127`, `utils.py:22` | Low | Ch. 07 |
+| B10 | Environment variables are read ad hoc in eight files; `DB_ENABLED` is parsed in two places | `main.py:127`, `utils.py:22` | Low | Ch. 08 |
 | B11 | A thread that does not exist raises `ValueError`, which reaches the client as a 500 instead of a 404 | `db/chat.py:202-203` | Low | Ch. 01 |
 | B12 | Context is truncated by character count, which can cut a source in half and bears no fixed relation to the model's token limit | `agent_search.py:96`, `107` | Low | Ch. 03 |
 | B13 | In expert mode the context is not numbered, although the prompt asks for numbered citations | `agent_search.py:94-108` versus `chat.py:48-51` | Medium | Ch. 03 |
@@ -41,16 +41,16 @@ Notes on the less obvious ones:
 
 | # | Finding | Where | Severity | Concept |
 |---|---|---|---|---|
-| F1 | LLM output is rendered with raw HTML enabled and no sanitizing; citation links are built by string interpolation of a URL | `components/message.tsx:21-32`, `150` | High | Ch. 04 |
-| F2 | Store hooks return a new object from the selector, so consumers re-render on every store change; on Zustand 5 this is an infinite loop | `stores/index.ts:25-42` | Medium | Ch. 05 |
-| F3 | Fetched thread data is copied into Zustand in an effect, giving two copies | `components/chat-panel.tsx:85-89` | Low | Ch. 05 |
-| F4 | No query invalidation after a chat completes | `hooks/chat.ts` | Low | Ch. 05 |
-| F5 | `fetchChatThread` does not check `response.ok`, so an error body is treated as a thread | `hooks/threads.ts:7-10` | Medium | Ch. 05 |
-| F6 | The stream's `onerror` handler is empty, so a dropped connection is silent | `hooks/chat.ts:50` | Medium | Ch. 05 |
-| F7 | `steps_details` is a plain `let` in the hook body; it only works because the in-flight request keeps a closure over one render's variable | `hooks/chat.ts:75` | Low | Ch. 04 |
-| F8 | Event payloads are narrowed with `as` casts instead of a discriminated union | `hooks/chat.ts:91`, `96`, `116` | Low | Ch. 06 |
-| F9 | List items are keyed by array index, and one branch returns a fragment with no key | `components/messages-list.tsx:28-43` | Low | Ch. 04 |
-| F10 | The generated types are committed and nothing checks they match the backend | `generated/` | Low | Ch. 06 |
+| F1 | LLM output is rendered with raw HTML enabled and no sanitizing; citation links are built by string interpolation of a URL | `components/message.tsx:21-32`, `150` | High | Ch. 05 |
+| F2 | Store hooks return a new object from the selector, so consumers re-render on every store change; on Zustand 5 this is an infinite loop | `stores/index.ts:25-42` | Medium | Ch. 06 |
+| F3 | Fetched thread data is copied into Zustand in an effect, giving two copies | `components/chat-panel.tsx:85-89` | Low | Ch. 06 |
+| F4 | No query invalidation after a chat completes | `hooks/chat.ts` | Low | Ch. 06 |
+| F5 | `fetchChatThread` does not check `response.ok`, so an error body is treated as a thread | `hooks/threads.ts:7-10` | Medium | Ch. 06 |
+| F6 | The stream's `onerror` handler is empty, so a dropped connection is silent | `hooks/chat.ts:50` | Medium | Ch. 06 |
+| F7 | `steps_details` is a plain `let` in the hook body; it only works because the in-flight request keeps a closure over one render's variable | `hooks/chat.ts:75` | Low | Ch. 05 |
+| F8 | Event payloads are narrowed with `as` casts instead of a discriminated union | `hooks/chat.ts:91`, `96`, `116` | Low | Ch. 07 |
+| F9 | List items are keyed by array index, and one branch returns a fragment with no key | `components/messages-list.tsx:28-43` | Low | Ch. 05 |
+| F10 | The generated types are committed and nothing checks they match the backend | `generated/` | Low | Ch. 07 |
 
 **F1** is a real vulnerability class. Text from web pages flows into the prompt, the model may echo or be steered by it, and the output is rendered as HTML. Treat model output like any user input.
 

@@ -33,7 +33,7 @@ def get_session():
 - `engine` is a module-level singleton holding the pool. The URL `postgresql+psycopg2://...` names the dialect and the driver, like a JDBC URL names the driver.
 - `get_session` is the FastAPI dependency from chapter 01. Each request gets its own `Session`, the same lifetime as a request-bound `EntityManager`.
 
-There is no pool configuration here, so SQLAlchemy's defaults apply. Chapter 07 shows Onyx setting `pool_size`, `max_overflow`, and `pool_pre_ping` explicitly.
+There is no pool configuration here, so SQLAlchemy's defaults apply. Chapter 08 shows Onyx setting `pool_size`, `max_overflow`, and `pool_pre_ping` explicitly.
 
 ## The model
 
